@@ -3,10 +3,10 @@ The official PrintWatch REST API docs.
 
 ***
 
-### POST /machine/printwatch/set_settings
+### POST /api/v2/heartbeat
 **Description:** 
 
-Update a setting on the backend
+Issue a heartbeat request to maintain the online status of a printer. The heartbeat request can be used to update settings and to retrieve updated settings from the server if the user makes changes on the [web application](https://app.printpal.io).
 
 **Inputs:**
 
@@ -15,19 +15,13 @@ _Request Body:_
 > Type: application/json
 ```
 {
-  [Optional] api_key : string,
-  [Optional] printer_id : string,
-  [Optional] duet_ip : string,
-  [Optional] camera_ip : string,
-  [Optional] email_addr : string,
-  [Optional] test_mode : bool,
-  [Optional] monitoring_on: bool,
-  [Optional] notication_threshold : float,
-  [Optional] action_threshold : float,
-  [Optional] buffer_length : int,
-  [Optional] buffer_percent : int,
-  [Optional] notify_action : bool,
-  [Optional] pause_action : bool,
+    api_key: str
+    printer_id: str
+    ip: str | None = None
+    state : int | None = None
+    settings : dict | None = None
+    version : str | None = None
+    force : bool | None = None
 }
 ```
 
@@ -35,181 +29,125 @@ _Request Body:_
 > Type: application/json
 ```
 {
-  status : int = 8000 | 8001
+  statusCode: int = 200 | 217,
+  action : str = 'none' | 'pause' | 'resume' | 'cancel',
+  settings : dict | None = {}
 }
 ```
 
 Possible values of status are:
 
-`8000`: Request successful.
+`200`: Request successful.
 
-`8001`: Request Error
+`217`: Invalid API key
+
+See all error codes: [Error Code List](https://github.com/printpal-io/PrintWatch/wiki/Error-Codes#error-codes)
 
 ***
 
-### GET /machine/printwatch/get_settings
+### POST /api/v2/notify
 **Description:** 
 
-Retrieve settings stored in the backend
+Send an email notification to the user's email.
 
 **Inputs:**
-None
+
+_Request Body:_ 
+
+> Type: application/json
+```
+{
+    api_key: str
+    printer_id: str
+    ip: str | None = None
+    email_addr: str | None = None
+    job_name: str | None = None
+    notification: str
+    time: str | None
+    progress: float | None
+    printTimeLeft: float | None = None
+    printTime : float | None = None
+}
+```
 
 **Output:**
 > Type: application/json
 ```
 {
-  status : int = 8000,
-  settings : dict = {
-                "api_key" : "",
-                "printer_id" : "",
-                "duet_ip" : "",
-                "camera_ip" : "",
-                "email_addr" : "",
-                "test_mode" : False,
-                "monitoring_on" : False,
-                "thresholds" : {
-                    "notification" : 0.3,
-                    "action" : 0.6,
-                    "display" : 0.6
-                },
-                "buffer_length" : 16,
-                "buffer_percent" : 60,
-                "actions": {
-                    "pause" : False,
-                    "cancel" : False,
-                    "notify" : False,
-                    "extruder_off" : False,
-                    "macro" : False
-                }
-            }
+  statusCode: int = 200,
+  actionType : str = 'none', #depreceated
+  actionReceived : str = 'none' #depreceated,
+  emailResult : bool | str = true
 }
 ```
 
 Possible values of status are:
 
-`8000`: Request successful.
+`200`: Request successful.
 
-
-***
-
-### GET /machine/printwatch/monitor
-**Description:** 
-
-Retrieves tracking variables for the active AI loop.
-
-**Inputs:**
-None
-
-**Output:**
-> Type: application/json
-```
-{
-  status : int = 8000 | 8001,
-  items : dict = {
-    status : dict = {
-      scores : list = [0, 0, 0, ..., 0],
-      levels : list = [false, false],
-      buffer : list = [[0, 0, 0], ..., [0, 0, 0]]
-    }
-  }
-}
-```
-
-Possible values of status are:
-
-`8000`: Request successful.
-
-`8001`: Request Error
-
-The `scores` and `buffer` responses correspond to the circular buffers used for tracking the defectiveness score. To obtain the most recent value for either list, retrieve the last entry of the list: 
-
-```
-most_recent_score = scores[-1]
-most_recent_sma = buffer[-1][0] # buffer contains a list of length 3 at each index.
-```
-
-
-***
-
-### GET /machine/printwatch/preview
-**Description:** 
-
-Retrieves the latest detection preview with bounding boxes drawn.
-
-**Inputs:**
-None
-
-**Output:**
-> Type: application/json
-```
-{
-  status : int = 8000 | 8001,
-  items : dict = {
-    status : dict = {
-      preview : string = ''
-    }
-  }
-}
-```
-
-Possible values of status are:
-
-`8000`: Request successful.
-
-`8001`: Request Error
-
-The `preview` output is a base64 encoded image string. 
-
+See all error codes: [Error Code List](https://github.com/printpal-io/PrintWatch/wiki/Error-Codes#error-codes)
 
 ***
 
 
-### GET /machine/printwatch/monitor_init
+### POST /api/v2/infer
 **Description:** 
 
-Force initialize the monitor. This starts the monitoring loop on the backend.
+Run inference on a single frame.
 
 **Inputs:**
-None
+
+_Request Body:_ 
+
+> Type: application/json
+```
+{
+    version : str | None
+    image_array : str
+    api_key : str
+    printer_id : str
+    ticket_id : str | None = None
+    ip : str | None = None
+    conf: float
+    buffer_length : int | None = None
+    buffer_percent : int | None = None
+    thresholds : list | None = None
+    notification : str | None = None
+    scores : list | None = None
+    state: int | None = None
+    job_name: str | None = None
+    progress: float | None
+    printTimeLeft: float | None = None
+    printTime : float | None = None
+    sma_spaghetti : float | None = None
+    enable_feedback_images : bool | None = None
+    force : bool | None = None
+}
+```
 
 **Output:**
 > Type: application/json
 ```
 {
-  status : int = 8000 | 8001,
+  statusCode: int = 200 | 210 | 211 | 212  | 213 | 214 | 215 | 216 | 217 | 218,
+  boxes : list = [[], ..., []],
+  score : float = 0 - 1.0,
+  s1 : float = 0 - 1.0,
+  scores : list = [],
+  defect_detected : bool = false,
+  levels : list = [false, false],
+  smas : list = [[], ..., []],
+  action : str = 'none',
+  settings : dict | None = {},
+  actionReceived : bool = false,
+  interval : float = 10.0
 }
 ```
 
 Possible values of status are:
 
-`8000`: Request successful.
+`200`: Request successful.
 
-`8001`: Request Error - the monitor loop already exists
-
+See all error codes: [Error Code List](https://github.com/printpal-io/PrintWatch/wiki/Error-Codes#error-codes)
 
 ***
-
-
-### GET /machine/printwatch/monitor_off
-**Description:** 
-
-Force initialize the monitor. This starts the monitoring loop on the backend.
-
-**Inputs:**
-None
-
-**Output:**
-> Type: application/json
-```
-{
-  status : int = 8000 | 8001,
-}
-```
-
-Possible values of status are:
-
-`8000`: Request successful.
-
-`8001`: Request Error 
-
