@@ -221,4 +221,45 @@ For advanced info on tracking algorithms and post-processing functions, read her
 
 See all error codes: [Error Code List](https://github.com/printpal-io/PrintWatch/wiki/Error-Codes#error-codes)
 
+### Example POST Request using Python
+
+```
+import requests
+import base64
+import os
+import json
+
+
+with open(os.path.join(os.getcwd(),'img.jpg'), 'rb') as im:
+    f = im.read()
+
+IMAGE = base64.encodebytes(bytearray(f)).decode('utf8')
+
+response = requests.post('https://octoprint.printpal.io/api/enterprise/v2/infer', 
+                     data = json.dumps({
+                         'api_key' : 'API_KEY',
+                         'b64_image' : IMAGE,
+                         'current_ema' : 0.0
+                     }).encode('utf8'), 
+                     headers={'User-Agent': 'Mozilla/5.0'}
+             ) 
+
+print(response.json())
+```
+
+Will return a response:
+
+```
+{
+    'boxes': [
+               [528.491, 402.719, 603.768, 515.621, 0.863, 0.0], 
+               [404.579, 475.378, 435.692, 537.806, 0.775, 0.0], 
+               [272.668, 461.436, 316.846, 506.294, 0.773, 0.0]
+             ], 
+    'score': 0.923, 
+    'ema': 0.10858422907404151, 
+    'statusCode': 200
+}
+```
+
 ***
