@@ -153,6 +153,9 @@ See all error codes: [Error Code List](https://github.com/printpal-io/PrintWatch
 ***
 
 
+## Endpoint
+- `https://octoprint.printpal.io` - currently deployed for octoprint users and testing API viability for production scenario.
+- `https://{company-name}.printpal.io` - production endpoint once working with your company.
 
 ### POST /api/enterprise/v2/infer
 **Description:** 
