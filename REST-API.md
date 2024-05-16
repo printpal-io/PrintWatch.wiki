@@ -151,3 +151,71 @@ Possible values of status are:
 See all error codes: [Error Code List](https://github.com/printpal-io/PrintWatch/wiki/Error-Codes#error-codes)
 
 ***
+
+
+
+### POST /api/enterprise/v2/infer
+**Description:** 
+
+Run inference on a single frame for enterprise customers. 
+
+**Inputs:**
+
+_Request Body:_ 
+
+> Type: application/json
+```
+{
+    b64_image : str,
+    api_key : str,
+    current_ema : float
+}
+```
+
+**Body parameters:**
+
+- `b64_image`: The image encoded as a base64 string. The image can be any resolution, but preferable for it to be <= 1920x1080. When fully integrated and deployed, there will be an optimal resolution set. 
+- `api_key`: authentication key provided.
+- `current_ema`: the current exponentially-moving-average on the printer. 
+
+**Output:**
+> Type: application/json
+```
+{
+  statusCode: int = 200 | 210 | 211 | 212  | 213 | 214 | 215 | 216 | 217 | 218,
+  boxes : list = [[], ..., []],
+  score : float = 0 - 1.0,
+  ema : float = 0 - 1.0
+}
+```
+
+Possible values of status are:
+
+`200`: Request successful.
+
+Response Body:
+
+```
+{
+    "statusCode" : 200,
+    "boxes" : [
+                  [x1, y1, x2, y2, confidence, class],
+                  ..
+                  [x1, y1, x2, y2, confidence, class]
+              ],
+    "score" : 0.5,
+    "ema" : 0.12
+}
+```
+
+- `statusCode`: the response status. Successful status= `200`
+- `boxes`: the boxes that can be drawn on the image where failures exist. 
+- `score`: the overall score for this image detection
+- `ema`: the new xponentially-moving-average over the last 16 images analyzed.
+
+For advanced info on tracking algorithms and post-processing functions, read here: [printpal.io documentation](https://docs.printpal.io/ai-model-info/TRACKING_ALGORITHM/)
+
+
+See all error codes: [Error Code List](https://github.com/printpal-io/PrintWatch/wiki/Error-Codes#error-codes)
+
+***
