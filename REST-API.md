@@ -154,8 +154,7 @@ See all error codes: [Error Code List](https://github.com/printpal-io/PrintWatch
 
 
 ## Endpoint
-- `https://octoprint.printpal.io` - currently deployed for octoprint users and testing API viability for production scenario.
-- `https://{company-name}.printpal.io` - production endpoint once working with your company.
+- `https://enterprise.printpal.io` - use for production deployment and testing. 
 
 ### POST /api/enterprise/v2/infer
 **Description:** 
@@ -214,7 +213,7 @@ Response Body:
 - `statusCode`: the response status. Successful status= `200`
 - `boxes`: the boxes that can be drawn on the image where failures exist. 
 - `score`: the overall score for this image detection
-- `ema`: the new xponentially-moving-average over the last 16 images analyzed.
+- `ema`: the new exponentially-moving-average over the last 16 images analyzed.
 
 For advanced info on tracking algorithms and post-processing functions, read here: [printpal.io documentation](https://docs.printpal.io/ai-model-info/TRACKING_ALGORITHM/)
 
@@ -233,7 +232,7 @@ payload = {
             "current_ema" : 0.0
           }
 
-response = requests.post('https://octoprint.printpal.io/api/enterprise/v2/infer', 
+response = requests.post('https://enterprise.printpal.io/api/enterprise/v2/infer', 
                      data = payload, 
                      files = image
              ) 
