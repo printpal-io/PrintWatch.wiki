@@ -217,9 +217,11 @@ Response Body:
 - `statusCode`: the response status. Successful status= `200`
 - `boxes`: the boxes that can be drawn on the image where failures exist. 
 - `score`: the overall score for this image detection
-- `ema`: the new exponentially-moving-average over the last 16 images analyzed.
+- `ema`: the new exponentially-moving-average over the last 16 images analyzed. Read more here: [printpal.io EMA documentation](https://docs.printpal.io/ai-model-info/TRACKING_ALGORITHM/)
 
 For advanced info on tracking algorithms and post-processing functions, read here: [printpal.io documentation](https://docs.printpal.io/ai-model-info/TRACKING_ALGORITHM/)
+
+For the `EMA` value, this is used when deciding to send a notification or to pause the print. Please consult with printpal.io Team members to decide which values of `EMA` to use in your production application.
 
 
 See all error codes: [Error Code List](https://github.com/printpal-io/PrintWatch/wiki/Error-Codes#error-codes)
