@@ -261,11 +261,5 @@ Will return a response:
 }
 ```
 
-### Metrics
-
-For a production application that is producing < 500 requests/second you should expect a latency of < 500ms. The example below shows `2080` clients that are making a request every `10 seconds` for an AI analysis, equating to `208 images/second` analyzed by the server. This example has an average latency of 63ms.
-
-![image](https://github.com/printpal-io/PrintWatch/assets/95444610/1fe6f68c-5a3a-449e-977d-50e8a59fda15)
-
 
 ***
