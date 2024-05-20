@@ -225,23 +225,17 @@ See all error codes: [Error Code List](https://github.com/printpal-io/PrintWatch
 
 ```
 import requests
-import base64
-import os
-import json
 
+image = {'image': open('img.jpg', 'rb')}
 
-with open(os.path.join(os.getcwd(),'img.jpg'), 'rb') as im:
-    f = im.read()
-
-IMAGE = base64.encodebytes(bytearray(f)).decode('utf8')
+payload = {
+            "api_key": "MY_API_KEY", 
+            "current_ema" : 0.0
+          }
 
 response = requests.post('https://octoprint.printpal.io/api/enterprise/v2/infer', 
-                     data = json.dumps({
-                         'api_key' : 'API_KEY',
-                         'b64_image' : IMAGE,
-                         'current_ema' : 0.0
-                     }).encode('utf8'), 
-                     headers={'User-Agent': 'Mozilla/5.0'}
+                     data = payload, 
+                     files = image
              ) 
 
 print(response.json())
