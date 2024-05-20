@@ -161,6 +161,10 @@ See all error codes: [Error Code List](https://github.com/printpal-io/PrintWatch
 
 Run inference on a single frame for enterprise customers. 
 
+POST request should be sent as `multipart/form-data`.
+
+![image](https://github.com/printpal-io/PrintWatch/assets/95444610/1096b8a0-a521-4a7d-8d89-40241cbf7bd8)
+
 **Inputs:**
 
 _Request Body:_ 
@@ -168,7 +172,7 @@ _Request Body:_
 > Type: application/json
 ```
 {
-    b64_image : str,
+    image : Jpeg image,
     api_key : str,
     current_ema : float
 }
@@ -176,7 +180,7 @@ _Request Body:_
 
 **Body parameters:**
 
-- `b64_image`: The image encoded as a base64 string. The image can be any resolution, but preferable for it to be <= 1920x1080. When fully integrated and deployed, there will be an optimal resolution set. 
+- `image`: The image can be any resolution, but preferable for it to be <= 1920x1080. When fully integrated and deployed, there will be an optimal resolution set. Image in JPEG format.
 - `api_key`: authentication key provided.
 - `current_ema`: the current exponentially-moving-average on the printer. 
 
