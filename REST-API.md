@@ -169,7 +169,7 @@ POST request should be sent as `multipart/form-data`.
 
 _Request Body:_ 
 
-> Type: application/json
+> Type: multipart/form-data
 ```
 {
     image : Jpeg image,
