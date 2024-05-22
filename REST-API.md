@@ -292,10 +292,6 @@ The `IP_CAMERA_SNAPSHOT_IP` should be the in the format: `http://device-ip:port/
 import requests
 from time import sleep
 
-with open(os.path.join(os.getcwd(),'img.jpg'), 'rb') as im:
-    f = im.read()
-
-IMAGE = base64.encodebytes(bytearray(f)).decode('utf8')
 url = 'https://enterprise.printpal.io/api/enterprise/v2/infer'
 EMA = 0.0
 
@@ -303,7 +299,7 @@ while True:
 
     ipcam_image = requests.get('http://172.16.15.167:8080/snapshot').content
 
-    image = {'image': ipcam_image}#open('img.jpg', 'rb')}
+    image = {'image': ipcam_image}
     payload = {"api_key": "sub_1NfRPlEDu7u6sxLdi2LiCkrs", "current_ema" : EMA}
 
     resp = requests.post(url=url, data=payload, files=image)
