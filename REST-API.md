@@ -226,7 +226,7 @@ For the `EMA` value, this is used when deciding to send a notification or to pau
 
 See all error codes: [Error Code List](https://github.com/printpal-io/PrintWatch/wiki/Error-Codes#error-codes)
 
-### Example POST Request using Python
+### Example POST Request using Python with file image source
 
 ```
 import requests
@@ -261,5 +261,54 @@ Will return a response:
 }
 ```
 
+### Example POST Request using Python with IP Camera Source
 
+```
+import requests
+
+ipcam_image = requests.get('IP_CAMERA_SNAPSHOT_IP').content
+
+image = {'image': ipcam_image}
+
+payload = {
+            "api_key": "MY_API_KEY", 
+            "current_ema" : 0.0
+          }
+
+response = requests.post('https://enterprise.printpal.io/api/enterprise/v2/infer', 
+                     data = payload, 
+                     files = image
+             ) 
+
+print(response.json())
+```
+
+The `IP_CAMERA_SNAPSHOT_IP` should be the in the format: `http://device-ip:port/snapshot_endpoint`. For common streamers on the Raspberry Pi this will be: `http://device-ip:8080/snapshot`.
+
+
+### Starter code for testing API in a loop with IP Camera Source
+
+```
+import requests
+from time import sleep
+
+with open(os.path.join(os.getcwd(),'img.jpg'), 'rb') as im:
+    f = im.read()
+
+IMAGE = base64.encodebytes(bytearray(f)).decode('utf8')
+url = 'https://enterprise.printpal.io/api/enterprise/v2/infer'
+EMA = 0.0
+
+while True:
+
+    ipcam_image = requests.get('http://172.16.15.167:8080/snapshot').content
+
+    image = {'image': ipcam_image}#open('img.jpg', 'rb')}
+    payload = {"api_key": "sub_1NfRPlEDu7u6sxLdi2LiCkrs", "current_ema" : EMA}
+
+    resp = requests.post(url=url, data=payload, files=image)
+    EMA = resp.json().get('ema')
+    print(resp.json())
+    sleep(5.0)
+```
 ***
