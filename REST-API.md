@@ -300,7 +300,7 @@ while True:
     ipcam_image = requests.get('http://172.16.15.167:8080/snapshot').content
 
     image = {'image': ipcam_image}
-    payload = {"api_key": "sub_1NfRPlEDu7u6sxLdi2LiCkrs", "current_ema" : EMA}
+    payload = {"api_key": "MY_API_KEY", "current_ema" : EMA}
 
     resp = requests.post(url=url, data=payload, files=image)
     EMA = resp.json().get('ema')
