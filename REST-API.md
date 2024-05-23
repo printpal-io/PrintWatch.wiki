@@ -216,6 +216,15 @@ Response Body:
 
 - `statusCode`: the response status. Successful status= `200`
 - `boxes`: the boxes that can be drawn on the image where failures exist. 
+  - `x1`: top-left x-coordinate of the box
+  - `y1`: top-left y-coordinate of the box
+  - `x2`: bottom-right x-coordinate of the box
+  - `y2`: bottom-right y-coordinate of the box
+  - `confidence`: confidence score that this box is a defect. (range 0.0 - 1.0)
+  - `class`: type of failure this box corresponds to, see options:
+    - `0.0`: spaghetti failure
+    - `1.0`: warping failure
+    - `2.0`: blobbing failure
 - `score`: the overall score for this image detection
 - `ema`: the new exponentially-moving-average over the last 16 images analyzed. Read more here: [printpal.io EMA documentation](https://docs.printpal.io/ai-model-info/TRACKING_ALGORITHM/)
 
