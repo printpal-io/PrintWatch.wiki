@@ -242,6 +242,11 @@ See all error codes: [Error Code List](https://github.com/printpal-io/PrintWatch
 curl_easy_setopt(curl, CURLOPT_SSL_OPTIONS, CURLSSLOPT_NO_REVOKE);
 ```
 
+To troubleshoot any other errors with c++ and CURL, set the `verbose` option to TRUE:
+```
+url_easy_setopt(curl, CURLOPT_VERBOSE, 1L);
+```
+
 ### Example POST Request using Python with file image source
 
 ```
