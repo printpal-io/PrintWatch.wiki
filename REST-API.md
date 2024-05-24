@@ -235,6 +235,13 @@ For the `EMA` value, this is used when deciding to send a notification or to pau
 
 See all error codes: [Error Code List](https://github.com/printpal-io/PrintWatch/wiki/Error-Codes#error-codes)
 
+**Common errors:**
+1. SSL issues (`curl_easy_perform() failed: SSL connect error` AND `curl: (35) schannel: next InitializeSecurityContext failed: Unknown error (0x80092012) - The revocation function was unable to check revocation for the certificate.`): this issue can be fixed by adding the `--ssl-no-revoke` option to CURL requests. This is done in c/c++ like the following:
+```
+// Disable certificate revocation checks
+curl_easy_setopt(curl, CURLOPT_SSL_OPTIONS, CURLSSLOPT_NO_REVOKE);
+```
+
 ### Example POST Request using Python with file image source
 
 ```
