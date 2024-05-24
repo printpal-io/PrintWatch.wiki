@@ -216,10 +216,10 @@ Response Body:
 
 - `statusCode`: the response status. Successful status= `200`
 - `boxes`: the boxes that can be drawn on the image where failures exist. 
-  - `x1`: top-left x-coordinate of the box
-  - `y1`: top-left y-coordinate of the box
-  - `x2`: bottom-right x-coordinate of the box
-  - `y2`: bottom-right y-coordinate of the box
+  - `x1`: top-left x-coordinate of the box. Divide by `640` to get the percentage for your original image size. Example: `x1 = 440`.  440/640 = `0.6875`. If the original image has an x dimension of 1920 pixels, then this box will start at: `1920 x 0.6875` = `1320` pixels.
+  - `y1`: top-left y-coordinate of the box. Divide by `640` to get the percentage for your original image size. 
+  - `x2`: bottom-right x-coordinate of the box. Divide by `640` to get the percentage for your original image size. 
+  - `y2`: bottom-right y-coordinate of the box. Divide by `640` to get the percentage for your original image size. 
   - `confidence`: confidence score that this box is a defect. (range 0.0 - 1.0)
   - `class`: type of failure this box corresponds to, see options:
     - `0.0`: spaghetti failure
