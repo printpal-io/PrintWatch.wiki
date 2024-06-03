@@ -12,7 +12,7 @@ Run inference on a single frame for enterprise customers.
 
 POST request should be sent as `multipart/form-data`.
 
-![image](https://github.com/printpal-io/PrintWatch/assets/95444610/e3f171c9-233f-4aad-a30b-4c8487b9b263)
+![image](https://github.com/printpal-io/PrintWatch/assets/95444610/107df8d6-072d-4df4-aa9f-b0bbc02a37a2)
 
 **Inputs:**
 
